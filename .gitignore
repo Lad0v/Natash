@@ -1,0 +1,66 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Виртуальное окружение
+venv/
+env/
+ENV/
+.venv/
+.pyenv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# === Django ===
+*.log
+*.pot
+*.pyc
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+static_root/
+*.mo
+local_settings.py
+.env
+.env.*
+
+# === PyCharm / JetBrains ===
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# === Тесты и покрытия ===
+.coverage
+.tox/
+.nox/
+.pytest_cache/
+htmlcov/
+coverage.xml
+*.cover
+*.py,cover
+
+# === Migrations (опционально, если хотите их игнорировать) ===
+# migrations/
+# */migrations/
+# !*/migrations/__init__.py
+
+# === Кэш и временные файлы ===
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
+*.tmp
+.cache/
+.tmp/
+
+# === VSCode (если вдруг используете) ===
+.vscode/
+
+# === Docker (если используется) ===
+*.pid
+*.seed
+*.pid.lock
+docker-compose.override.yml
