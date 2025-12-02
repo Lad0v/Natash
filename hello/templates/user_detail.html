@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Профиль пользователя{% endblock %}
+
+{% block content %}
+<h2>Профиль {{ user.first_name }} {{ user.last_name }}</h2>
+
+<ul>
+  <li><b>Email:</b> {{ user.email }}</li>
+  <li><b>Дата рождения:</b> {{ user.birth_date }}</li>
+  <li><b>Пол:</b> {{ user.get_gender_display }}</li>
+  <li><b>Языки:</b> {{ user.languages }}</li>
+  <li><b>Биография:</b> {{ user.bio }}</li>
+  <li><b>Город:</b> {{ user.get_city_display }}</li>
+</ul>
+
+<p>
+  <a href="{% url 'user_edit' user.id %}">Редактировать</a> |
+  <a href="{% url 'user_delete' user.id %}">Удалить</a>
+</p>
+{% endblock %}

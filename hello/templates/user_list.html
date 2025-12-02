@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Пользователи{% endblock %}
+
+{% block content %}
+<h2>Список пользователей</h2>
+
+<ul>
+  {% for u in users %}
+    <li>
+      <a href="{% url 'user_detail' u.id %}">
+        {{ u.first_name }} {{ u.last_name }} — {{ u.email }}
+      </a>
+    </li>
+  {% empty %}
+    <p>Пока нет пользователей.</p>
+  {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Статья {{ article_id }}{% endblock %}
+{% block content %}
+  <h2>Статья №{{ article_id }}</h2>
+  <p>Вы сейчас читаете статью с номером {{ article_id }}.</p>
+
+  {% if article_id|divisibleby:2 %}
+    <p>Эта статья имеет чётный номер!</p>
+  {% else %}
+    <p>Эта статья имеет нечётный номер!</p>
+  {% endif %}
+{% endblock %}
