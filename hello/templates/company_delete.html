@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить компанию{% endblock %}
+
+{% block content %}
+<h2>Удалить компанию</h2>
+
+<p>Вы действительно хотите удалить компанию <b>{{ company.name }}</b>?</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Удалить</button>
+  <a href="{% url 'company_detail' company.id %}">Отмена</a>
+</form>
+{% endblock %}

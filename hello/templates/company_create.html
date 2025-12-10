@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Создать компанию</h2>
+
+<form method="post">
+  {% csrf_token %}
+  <p>Название: <input type="text" name="name"></p>
+  <button type="submit">Создать</button>
+</form>
+{% endblock %}

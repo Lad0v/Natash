@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Компании</h2>
+
+<a href="{% url 'company_create' %}">Создать компанию</a>
+
+<ul>
+  {% for c in companies %}
+  <li><a href="{% url 'company_detail' c.id %}">{{ c.name }}</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

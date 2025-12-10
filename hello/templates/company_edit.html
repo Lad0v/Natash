@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактировать компанию{% endblock %}
+
+{% block content %}
+<h2>Редактировать компанию</h2>
+
+<form method="post">
+  {% csrf_token %}
+  <p>
+    <label>Название:</label><br>
+    <input type="text" name="name" value="{{ company.name }}">
+  </p>
+
+  <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

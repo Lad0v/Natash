@@ -7,6 +7,10 @@ from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate
 from .models import UserProfile
 from .forms import RegistrationForm
+
+from .models import SimpleUser, Account
+from .models import Company, Product
+
 # Create your views here.
 
 # class ArticleListView(ListView):
@@ -119,3 +123,169 @@ def user_delete(request, user_id):
     return render(request, 'user_delete.html', {'user': profile})
 
 
+#----------------------------------------------------------------------------
+
+
+
+def simple_user_list(request):
+    users = SimpleUser.objects.all()
+    return render(request, 'simple_user_list.html', {'users': users})
+
+def simple_user_create(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        login = request.POST.get('login')
+        password = request.POST.get('password')
+
+        simple = SimpleUser.objects.create(name=name)
+
+        Account.objects.create(
+            user=simple,
+            login=login,
+            password=password
+        )
+
+        return redirect('simple_user_list')
+
+    return render(request, 'simple_user_create.html')
+
+
+def simple_user_detail(request, user_id):
+    simple = get_object_or_404(SimpleUser, id=user_id)
+    return render(request, 'simple_user_detail.html', {'user': simple, 'account': simple.account})
+
+
+def simple_user_edit(request, user_id):
+    simple = get_object_or_404(SimpleUser, id=user_id)
+
+    if request.method == 'POST':
+        simple.name = request.POST.get('name')
+        simple.save()
+
+        simple.account.login = request.POST.get('login')
+        simple.account.password = request.POST.get('password')
+        simple.account.save()
+
+        return redirect('simple_user_detail', user_id=simple.id)
+
+    return render(request, 'simple_user_edit.html', {
+        'user': simple,
+        'account': simple.account
+    })
+
+
+def simple_user_delete(request, user_id):
+    simple = get_object_or_404(SimpleUser, id=user_id)
+
+    if request.method == 'POST':
+        simple.delete()
+        return redirect('simple_user_list')
+
+    return render(request, 'simple_user_delete.html', {'user': simple})
+
+
+#############################################################################################################
+
+
+
+def company_list(request):
+    companies = Company.objects.all()
+    return render(request, 'company_list.html', {'companies': companies})
+
+
+def company_create(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        Company.objects.create(name=name)
+        return redirect('company_list')
+
+    return render(request, 'company_create.html')
+
+
+
+
+def company_detail(request, company_id):
+    company = get_object_or_404(Company, id=company_id)
+    products = company.product_set.all()  # важный момент из лекции
+    return render(request, 'company_detail.html', {
+        'company': company,
+        'products': products
+    })
+
+
+
+
+def company_edit(request, company_id):
+    company = get_object_or_404(Company, id=company_id)
+
+    if request.method == 'POST':
+        company.name = request.POST.get('name')
+        company.save()
+        return redirect('company_detail', company_id=company.id)
+
+    return render(request, 'company_edit.html', {'company': company})
+
+
+
+
+def company_delete(request, company_id):
+    company = get_object_or_404(Company, id=company_id)
+
+    if request.method == 'POST':
+        company.delete()
+        return redirect('company_list')
+
+    return render(request, 'company_delete.html', {'company': company})
+
+
+
+
+def product_create(request, company_id):
+    company = get_object_or_404(Company, id=company_id)
+
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        price = request.POST.get('price')
+
+        Product.objects.create(
+            company=company,
+            name=name,
+            price=price
+        )
+
+        return redirect('company_detail', company_id=company.id)
+
+    return render(request, 'product_create.html', {
+        'company': company
+    })
+
+
+
+
+
+def product_edit(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+
+    if request.method == 'POST':
+        product.name = request.POST.get('name')
+        product.price = request.POST.get('price')
+        product.save()
+
+        return redirect('company_detail', company_id=product.company.id)
+
+    return render(request, 'product_edit.html', {'product': product})
+
+
+
+
+
+
+def product_delete(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+
+    if request.method == 'POST':
+        company_id = product.company.id
+        product.delete()
+        return redirect('company_detail', company_id=company_id)
+
+    return render(request, 'product_delete.html', {'product': product})

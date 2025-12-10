@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Компания: {{ company.name }}</h2>
+
+<p>
+  <a href="{% url 'company_edit' company.id %}">Редактировать</a> |
+  <a href="{% url 'company_delete' company.id %}">Удалить</a>
+</p>
+
+<h3>Товары:</h3>
+
+<a href="{% url 'product_create' company.id %}">Добавить товар</a>
+
+<ul>
+  {% for p in products %}
+  <li>
+    {{ p.name }} — {{ p.price }}₸ |
+    <a href="{% url 'product_edit' p.id %}">Изменить</a> |
+    <a href="{% url 'product_delete' p.id %}">Удалить</a>
+  </li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

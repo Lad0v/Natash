@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Простые пользователи{% endblock %}
+{% block content %}
+<h2>Список SimpleUser</h2>
+
+<a href="{% url 'simple_user_create' %}">Создать нового</a>
+
+<ul>
+  {% for u in users %}
+    <li>
+      <a href="{% url 'simple_user_detail' u.id %}">
+        {{ u.name }}
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+{% endblock %}
